@@ -1,0 +1,89 @@
+{% extends "components/base.html"%}
+
+{% block content%}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <h2 class="text-center mb-4">Signup</h2>
+
+      <!-- Django Messages -->
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert 
+              {% if message.tags == 'error' %}alert-danger
+              {% elif message.tags == 'success' %}alert-success
+              {% else %}alert-info{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- Signup Form -->
+      <form method="POST">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text"
+                 name="username"
+                 class="form-control"
+                 placeholder="Enter username"
+                 required>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email"
+                 name="email"
+                 class="form-control"
+                 placeholder="Enter email"
+                 required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password"
+                 name="password"
+                 class="form-control"
+                 placeholder="Enter password"
+                 required>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-3">
+          <label class="form-label">Confirm Password</label>
+          <input type="password"
+                 name="password2"
+                 class="form-control"
+                 placeholder="Confirm password"
+                 required>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary w-100">
+          Signup
+        </button>
+        
+
+      </form>
+
+      <!-- Login Redirect -->
+      <p class="text-center mt-3">
+        Already have an account?
+        <a href="{% url 'login' %}">Login</a>
+      </p>
+
+        <button  class="btn btn-primary w-100 mt-2">
+        <a href="" class="primary, text-white text-decoration-none">  Forgot Password </a>
+        </button>
+
+     
+    </div>
+  </div>
+</div>
+
+{% endblock %}
